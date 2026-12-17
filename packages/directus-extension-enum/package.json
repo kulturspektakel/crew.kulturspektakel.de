@@ -1,0 +1,42 @@
+{
+  "name": "directus-extension-enum",
+  "description": "Dropdown interface for PostgreSQL enum columns, with values read from the database",
+  "icon": "arrow_drop_down_circle",
+  "version": "1.0.0",
+  "keywords": [
+    "directus",
+    "directus-extension",
+    "directus-custom-bundle"
+  ],
+  "directus:extension": {
+    "type": "bundle",
+    "path": {
+      "app": "dist/app.js",
+      "api": "dist/api.js"
+    },
+    "entries": [
+      {
+        "type": "interface",
+        "name": "select-enum",
+        "source": "src/interface.ts"
+      },
+      {
+        "type": "endpoint",
+        "name": "enum-values",
+        "source": "src/endpoint.ts"
+      }
+    ],
+    "host": "^12.0.0"
+  },
+  "scripts": {
+    "build": "directus-extension build",
+    "dev": "directus-extension build -w --no-minify"
+  },
+  "devDependencies": {
+    "@directus/extensions-sdk": "18.1.2",
+    "@directus/types": "^19.0.0",
+    "@types/express": "^4.17.21",
+    "typescript": "^5.4.3",
+    "vue": "^3.4.21"
+  }
+}
