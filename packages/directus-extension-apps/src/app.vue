@@ -71,6 +71,18 @@ body {overflow: hidden;}
 .kultapp #main-content .header-bar {
   display: none;
 }
+/* Directus 12 always renders the right sidebar as a collapsible split pane;
+   collapse the grid to the content column and drop the pane and its divider */
+.kultapp .main-split {
+  grid-template-columns: 1fr !important;
+}
+.kultapp .main-split > .sp-divider,
+.kultapp .main-split > .sp-end {
+  display: none;
+}
+.kultapp .main-split > .sp-start {
+  border-inline-end: none !important;
+}
 </style>
 
 <style scoped>
