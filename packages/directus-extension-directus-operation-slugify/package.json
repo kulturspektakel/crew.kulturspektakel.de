@@ -29,7 +29,7 @@
       "app": "src/app.ts",
       "api": "src/api.ts"
     },
-    "host": "^10.3.0"
+    "host": "^12.0.0"
   },
   "scripts": {
     "build": "directus-extension build",
@@ -42,7 +42,7 @@
     "url": "https://patreon.com/muratgozel"
   },
   "devDependencies": {
-    "@directus/extensions-sdk": "10.3.0",
+    "@directus/extensions-sdk": "18.1.2",
     "@types/node": "^20.11.16",
     "@types/speakingurl": "^13.0.6",
     "node-releaser": "^2.1.4",
