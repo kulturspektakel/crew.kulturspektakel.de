@@ -2,4 +2,3 @@
 .git
 .github
 .gcloudignore
-!.env
