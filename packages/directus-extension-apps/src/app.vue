@@ -16,6 +16,8 @@
 import booking from './booking.vue';
 import contactless from './contactless.vue';
 import {RouteLocationNormalizedLoaded} from 'vue-router';
+import {computed, onBeforeUnmount, ref} from 'vue';
+import {useStores} from '@directus/extensions-sdk';
 
 function dataFromRoute(route: RouteLocationNormalizedLoaded) {
   return {
@@ -24,7 +26,37 @@ function dataFromRoute(route: RouteLocationNormalizedLoaded) {
   };
 }
 
+function withTheme(url: string, theme: 'light' | 'dark') {
+  const u = new URL(url);
+  u.searchParams.set('theme', theme);
+  return u.toString();
+}
+
 export default {
+  setup() {
+    const {useUserStore, useSettingsStore} = useStores();
+    const userStore = useUserStore?.();
+    const settingsStore = useSettingsStore?.();
+
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const systemDark = ref(media.matches);
+    const onChange = (e: MediaQueryListEvent) => (systemDark.value = e.matches);
+    media.addEventListener('change', onChange);
+    onBeforeUnmount(() => media.removeEventListener('change', onChange));
+
+    const theme = computed(() => {
+      const appearance =
+        userStore?.currentUser?.appearance ??
+        settingsStore?.settings?.default_appearance ??
+        'auto';
+      if (appearance === 'light' || appearance === 'dark') {
+        return appearance;
+      }
+      return systemDark.value ? 'dark' : 'light';
+    });
+
+    return {theme};
+  },
   mounted() {
     setTimeout(() => {
       this.$refs.iframe?.contentWindow?.focus();
@@ -37,10 +69,10 @@ export default {
   computed: {
     iframeSrc() {
       if (this.navComponent === 'contactless' && this.feature === 'lists') {
-        return 'https://www.kulturspektakel.de/crew/produkte';
+        return withTheme('https://www.kulturspektakel.de/crew/produkte', this.theme);
       }
       if (this.navComponent === 'contactless' && this.feature === 'token') {
-        return 'https://www.kulturspektakel.de/crew/contactless/token';
+        return withTheme('https://www.kulturspektakel.de/crew/contactless/token', this.theme);
       }
       if (this.navComponent === 'contactless' && this.feature === 'revenue') {
         return 'https://app.hex.tech/2d68bee1-7fb2-431f-b6d6-fcda5e55d400/app/Buden-030NfVP7MEymudGImXoKpz/latest';
@@ -50,9 +82,9 @@ export default {
         if (!this.feature) {
           return null;
         }
-        return `https://www.kulturspektakel.de/crew/booking/${this.feature}`;
+        return withTheme(`https://www.kulturspektakel.de/crew/booking/${this.feature}`, this.theme);
       }
-      return `https://app.kulturspektakel.de/${this.navComponent}/${this.feature}`;
+      return withTheme(`https://app.kulturspektakel.de/${this.navComponent}/${this.feature}`, this.theme);
     },
   },
   watch: {
