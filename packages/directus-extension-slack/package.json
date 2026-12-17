@@ -21,10 +21,8 @@
   },
   "devDependencies": {
     "@directus/extensions-sdk": "18.1.2",
+    "@directus/types": "^19.0.0",
     "@types/node": "^20.12.4",
     "typescript": "^5.4.3"
-  },
-  "dependencies": {
-    "@dotenvx/dotenvx": "^1.49.0"
   }
 }

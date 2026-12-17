@@ -1,6 +1,6 @@
 <template>
   <private-view class="kultapp" smallHeader="true" :title="'App'">
-    <iframe ref="iframe" class="iframe" :src="iframeSrc" allow="clipboard-write"></iframe>
+    <iframe v-if="iframeSrc" ref="iframe" class="iframe" :src="iframeSrc" allow="clipboard-write"></iframe>
 
     <template #navigation>
       <v-list nav>
@@ -27,7 +27,7 @@ function dataFromRoute(route: RouteLocationNormalizedLoaded) {
 export default {
   mounted() {
     setTimeout(() => {
-      this.$refs.iframe.contentWindow.focus();
+      this.$refs.iframe?.contentWindow?.focus();
     }, 200);
   },
   components: {
@@ -43,6 +43,10 @@ export default {
         return 'https://app.hex.tech/2d68bee1-7fb2-431f-b6d6-fcda5e55d400/app/Buden-030NfVP7MEymudGImXoKpz/latest';
       }
       if (this.navComponent === 'booking') {
+        // wait for booking.vue to redirect to the latest event
+        if (!this.feature) {
+          return null;
+        }
         return `https://www.kulturspektakel.de/crew/booking/${this.feature}`;
       }
       return `https://app.kulturspektakel.de/${this.navComponent}/${this.feature}`;

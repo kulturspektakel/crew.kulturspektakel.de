@@ -7,11 +7,9 @@ export default defineModule({
   icon: 'music_note',
   routes: [
     {
+      // booking.vue redirects to the latest event once events are loaded
       path: '',
       component: ModuleComponent,
-      beforeEnter() {
-        return `/booking/kult2027`;
-      },
     },
     {
       path: ':feature',

@@ -15,7 +15,8 @@
 
 <script lang="ts">
 import {useItems} from '@directus/extensions-sdk';
-import {ref} from 'vue';
+import {ref, watchEffect} from 'vue';
+import {useRouter} from 'vue-router';
 
 export default {
   props: {
@@ -23,10 +24,11 @@ export default {
       type: String,
     },
   },
-  setup() {
+  setup(props: {feature?: string}) {
+    const router = useRouter();
     const {items} = useItems(ref('Event'), {
       sort: ref(['-start']),
-      fields: ref(['*']),
+      fields: ref(['id', 'start']),
       filter: ref({
         eventType: {
           _eq: 'Kulturspektakel',
@@ -36,7 +38,16 @@ export default {
         },
       }),
     });
-    return {items: items ?? []};
+
+    // Without a selected event, open the most recent one
+    watchEffect(() => {
+      const latest = items.value[0];
+      if (!props.feature && latest) {
+        router.replace(`/booking/${latest.id}`);
+      }
+    });
+
+    return {items};
   },
 };
 </script>
