@@ -102,9 +102,17 @@ export default {
 
 <style>
 body {overflow: hidden;}
+/* The header's end cell only holds empty actions and the sidebar toggle */
 .kultapp #sidebar,
-.kultapp #main-content .header-bar .sidebar-toggle {
+.kultapp #main-content .header-bar > .cell.end {
   display: none;
+}
+/* Below Directus's sm breakpoint (36rem) the header is two rows tall, the
+   second for the end cell; shrink it to the title row */
+@media (max-width: 35.99rem) {
+  .kultapp #main-content .header-bar {
+    block-size: calc(var(--header-bar-height) + var(--theme--shell--border-width));
+  }
 }
 /* Directus 12 always renders the right sidebar as a collapsible split pane;
    collapse the grid to the content column and drop the pane and its divider */
