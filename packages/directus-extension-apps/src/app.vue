@@ -103,7 +103,7 @@ export default {
 <style>
 body {overflow: hidden;}
 .kultapp #sidebar,
-.kultapp #main-content .header-bar {
+.kultapp #main-content .header-bar .sidebar-toggle {
   display: none;
 }
 /* Directus 12 always renders the right sidebar as a collapsible split pane;
