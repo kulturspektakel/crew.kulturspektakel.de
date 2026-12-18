@@ -118,6 +118,12 @@ body {overflow: hidden;}
 .kultapp .main-split > .sp-start {
   border-inline-end: none !important;
 }
+/* Directus disables iframe pointer events while .root-split is :active to
+   protect divider drags, but touch makes it :active on every tap, which
+   cancels taps inside the iframe on phones. Only keep it while dragging. */
+.kultapp .root-split:not(.sp-dragging):active iframe.iframe {
+  pointer-events: auto !important;
+}
 </style>
 
 <style scoped>
