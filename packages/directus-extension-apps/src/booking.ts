@@ -7,7 +7,7 @@ export default defineModule({
   icon: 'music_note',
   routes: [
     {
-      // booking.vue redirects to the latest event once events are loaded
+      // app.vue redirects to the latest event once events are loaded
       path: '',
       component: ModuleComponent,
     },

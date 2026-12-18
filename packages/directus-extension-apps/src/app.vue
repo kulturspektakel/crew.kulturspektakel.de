@@ -16,9 +16,9 @@
 import booking from './booking.vue';
 import contactless from './contactless.vue';
 import {contactlessItems} from './contactless-items';
-import {RouteLocationNormalizedLoaded} from 'vue-router';
-import {computed, onBeforeUnmount, ref} from 'vue';
-import {useStores} from '@directus/extensions-sdk';
+import {RouteLocationNormalizedLoaded, useRoute, useRouter} from 'vue-router';
+import {computed, onBeforeUnmount, ref, watch} from 'vue';
+import {useApi, useStores} from '@directus/extensions-sdk';
 
 function dataFromRoute(route: RouteLocationNormalizedLoaded) {
   return {
@@ -56,7 +56,41 @@ export default {
       return systemDark.value ? 'dark' : 'light';
     });
 
-    return {theme};
+    // Loaded here rather than in booking.vue: on phones the nav (and booking.vue)
+    // is only mounted while the drawer is open
+    const api = useApi();
+    const route = useRoute();
+    const router = useRouter();
+    const bookingEvents = ref<{id: string; start: string}[]>([]);
+    watch(
+      () => route.path.split('/')[1] === 'booking',
+      async (isBooking) => {
+        if (!isBooking || bookingEvents.value.length) return;
+        const {data} = await api.get('/items/Event', {
+          params: {
+            sort: '-start',
+            fields: 'id,start',
+            filter: {eventType: {_eq: 'Kulturspektakel'}, bandApplicationStart: {_nnull: true}},
+          },
+        });
+        bookingEvents.value = data.data;
+      },
+      {immediate: true},
+    );
+
+    // Without a selected event, open the most recent one
+    watch(
+      () => [route.path, bookingEvents.value] as const,
+      () => {
+        const latest = bookingEvents.value[0];
+        if (route.path.split('/')[1] === 'booking' && !route.params.feature && latest) {
+          router.replace(`/booking/${latest.id}`);
+        }
+      },
+      {immediate: true},
+    );
+
+    return {theme, bookingEvents};
   },
   mounted() {
     setTimeout(() => {
@@ -73,7 +107,8 @@ export default {
         return contactlessItems.find((item) => item.url === this.feature)?.label ?? 'Contactless';
       }
       if (this.navComponent === 'booking') {
-        return 'Booking';
+        const event = this.bookingEvents.find((e) => String(e.id) === this.feature);
+        return event ? `Booking ${new Date(event.start).getFullYear()}` : 'Booking';
       }
       return 'App';
     },
@@ -88,7 +123,7 @@ export default {
         return 'https://app.hex.tech/2d68bee1-7fb2-431f-b6d6-fcda5e55d400/app/Buden-030NfVP7MEymudGImXoKpz/latest';
       }
       if (this.navComponent === 'booking') {
-        // wait for booking.vue to redirect to the latest event
+        // wait for the redirect to the latest event
         if (!this.feature) {
           return null;
         }
