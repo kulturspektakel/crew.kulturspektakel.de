@@ -147,9 +147,12 @@ export default {
 
 <style>
 body {overflow: hidden;}
-/* The header's end cell only holds empty actions and the sidebar toggle */
+/* The header's end cell only holds empty actions and the sidebar toggle.
+   The whole header is only needed for its nav toggle, which Directus renders
+   only when the nav isn't shown inline (below ~1152px, or when collapsed). */
 .kultapp #sidebar,
-.kultapp #main-content .header-bar > .cell.end {
+.kultapp #main-content .header-bar > .cell.end,
+.kultapp #main-content .header-bar:not(:has(.nav-toggle)) {
   display: none;
 }
 /* Below Directus's sm breakpoint (36rem) the header is two rows tall, the
