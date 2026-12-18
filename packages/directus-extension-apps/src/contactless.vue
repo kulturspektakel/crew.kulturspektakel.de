@@ -16,6 +16,8 @@
 </template>
 
 <script lang="ts">
+import {contactlessItems} from './contactless-items';
+
 export default {
   props: {
     feature: {
@@ -23,13 +25,7 @@ export default {
     },
   },
   setup() {
-    return {
-      items: [
-        {icon: 'sell', label: 'Preislisten', url: 'lists'},
-        {icon: 'monitoring', label: 'Umsätze', url: 'revenue'},
-        {icon: 'code', label: 'Token', url: 'token'},
-      ],
-    };
+    return {items: contactlessItems};
   },
 };
 </script>

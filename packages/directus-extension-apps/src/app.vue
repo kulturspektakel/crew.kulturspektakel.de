@@ -1,5 +1,5 @@
 <template>
-  <private-view class="kultapp" smallHeader="true" :title="'App'">
+  <private-view class="kultapp" smallHeader="true" :title="title">
     <iframe v-if="iframeSrc" ref="iframe" class="iframe" :src="iframeSrc" allow="clipboard-write"></iframe>
 
     <template #navigation>
@@ -15,6 +15,7 @@
 <script lang="ts">
 import booking from './booking.vue';
 import contactless from './contactless.vue';
+import {contactlessItems} from './contactless-items';
 import {RouteLocationNormalizedLoaded} from 'vue-router';
 import {computed, onBeforeUnmount, ref} from 'vue';
 import {useStores} from '@directus/extensions-sdk';
@@ -67,6 +68,15 @@ export default {
     contactless,
   },
   computed: {
+    title() {
+      if (this.navComponent === 'contactless') {
+        return contactlessItems.find((item) => item.url === this.feature)?.label ?? 'Contactless';
+      }
+      if (this.navComponent === 'booking') {
+        return 'Booking';
+      }
+      return 'App';
+    },
     iframeSrc() {
       if (this.navComponent === 'contactless' && this.feature === 'lists') {
         return withTheme('https://www.kulturspektakel.de/crew/produkte', this.theme);
