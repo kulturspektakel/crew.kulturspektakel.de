@@ -116,8 +116,8 @@ export default {
       if (this.navComponent === 'contactless' && this.feature === 'lists') {
         return withTheme('https://www.kulturspektakel.de/crew/contactless/lists', this.theme);
       }
-      if (this.navComponent === 'contactless' && this.feature === 'crewcard') {
-        return withTheme('https://www.kulturspektakel.de/crew/contactless/crewcard', this.theme);
+      if (this.navComponent === 'contactless' && this.feature === 'free') {
+        return withTheme('https://www.kulturspektakel.de/crew/contactless/free', this.theme);
       }
       if (this.navComponent === 'contactless' && this.feature === 'token') {
         return withTheme('https://www.kulturspektakel.de/crew/contactless/token', this.theme);
