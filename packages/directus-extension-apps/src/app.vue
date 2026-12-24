@@ -114,13 +114,13 @@ export default {
     },
     iframeSrc() {
       if (this.navComponent === 'contactless' && this.feature === 'lists') {
-        return withTheme('https://www.kulturspektakel.de/crew/produkte', this.theme);
+        return withTheme('https://www.kulturspektakel.de/crew/contactless/lists', this.theme);
       }
       if (this.navComponent === 'contactless' && this.feature === 'token') {
         return withTheme('https://www.kulturspektakel.de/crew/contactless/token', this.theme);
       }
       if (this.navComponent === 'contactless' && this.feature === 'revenue') {
-        return 'https://app.hex.tech/2d68bee1-7fb2-431f-b6d6-fcda5e55d400/app/Buden-030NfVP7MEymudGImXoKpz/latest';
+        return withTheme('https://www.kulturspektakel.de/crew/contactless', this.theme);
       }
       if (this.navComponent === 'booking') {
         // wait for the redirect to the latest event
