@@ -19,6 +19,7 @@ import {contactlessItems} from './contactless-items';
 import {RouteLocationNormalizedLoaded, useRoute, useRouter} from 'vue-router';
 import {computed, onBeforeUnmount, ref, watch} from 'vue';
 import {useApi, useStores} from '@directus/extensions-sdk';
+import {useHead} from '@unhead/vue';
 
 function dataFromRoute(route: RouteLocationNormalizedLoaded) {
   return {
@@ -90,7 +91,22 @@ export default {
       {immediate: true},
     );
 
-    return {theme, bookingEvents};
+    const title = computed(() => {
+      const {navComponent, feature} = dataFromRoute(route);
+      if (navComponent === 'contactless') {
+        return contactlessItems.find((item) => item.url === feature)?.label ?? 'Contactless';
+      }
+      if (navComponent === 'booking') {
+        const event = bookingEvents.value.find((e) => String(e.id) === feature);
+        return event ? `Booking ${new Date(event.start).getFullYear()}` : 'Booking';
+      }
+      return 'App';
+    });
+    // Directus's head instance, injected by its string key "usehead", so it
+    // goes through the app's "%s · %projectName" title template
+    useHead({title});
+
+    return {theme, bookingEvents, title};
   },
   mounted() {
     setTimeout(() => {
@@ -102,16 +118,6 @@ export default {
     contactless,
   },
   computed: {
-    title() {
-      if (this.navComponent === 'contactless') {
-        return contactlessItems.find((item) => item.url === this.feature)?.label ?? 'Contactless';
-      }
-      if (this.navComponent === 'booking') {
-        const event = this.bookingEvents.find((e) => String(e.id) === this.feature);
-        return event ? `Booking ${new Date(event.start).getFullYear()}` : 'Booking';
-      }
-      return 'App';
-    },
     iframeSrc() {
       if (this.navComponent === 'contactless' && this.feature === 'lists') {
         return withTheme('https://www.kulturspektakel.de/crew/contactless/lists', this.theme);
