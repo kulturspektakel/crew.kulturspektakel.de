@@ -1,4 +1,11 @@
 <template>
+  <v-list-item clickable to="/booking/stats" :active="feature === 'stats'">
+    <v-list-item-icon><v-icon name="bar_chart" /></v-list-item-icon>
+    <v-list-item-content>
+      <v-text-overflow text="Statistik" />
+    </v-list-item-content>
+  </v-list-item>
+  <v-divider />
   <v-list-item
     v-for="item in items"
     clickable

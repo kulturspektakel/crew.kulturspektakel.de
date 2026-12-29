@@ -97,6 +97,7 @@ export default {
         return contactlessItems.find((item) => item.url === feature)?.label ?? 'Contactless';
       }
       if (navComponent === 'booking') {
+        if (feature === 'stats') return 'Booking-Statistik';
         const event = bookingEvents.value.find((e) => String(e.id) === feature);
         return event ? `Booking ${new Date(event.start).getFullYear()}` : 'Booking';
       }
